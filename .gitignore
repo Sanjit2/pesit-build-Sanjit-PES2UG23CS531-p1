@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.claude/
+Process_Note_for_Students_Shadowfax.pdf
