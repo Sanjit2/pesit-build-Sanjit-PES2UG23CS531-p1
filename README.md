@@ -11,6 +11,43 @@ streamlit run app.py
 
 Open **http://localhost:8501**.
 
+## Run it on another machine
+
+Nothing is installed globally and no path is hard coded, so a clone is enough:
+
+```bash
+git clone https://github.com/Sanjit2/pesit-build-Sanjit-PES2UG23CS531-p1.git
+cd pesit-build-Sanjit-PES2UG23CS531-p1
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Python 3.9 or newer, and the data file comes down with the clone -- there is
+nothing to download separately.
+
+The scripts also work from any working directory, because the data file is
+found relative to the code rather than relative to where you are standing:
+
+```bash
+python /anywhere/pesit-build-Sanjit-PES2UG23CS531-p1/triage.py
+```
+
+```python
+DATA_FILE = Path(__file__).resolve().parent / "data" / "p1_delivery_attempts.csv"
+```
+
+To run it against a different attempts file, either replace
+`data/p1_delivery_attempts.csv` or pass your own path:
+
+```python
+from clean import load_attempts
+from triage import triage
+
+decisions = triage(load_attempts("some/other/attempts.csv"))
+```
+
 ## What it does
 
 Hubs log every delivery attempt. This app reads that log and picks the next
